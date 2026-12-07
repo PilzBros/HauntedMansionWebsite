@@ -1,0 +1,7 @@
+# Links that the link check accepts as known gaps. Each line is a URL
+# substring, or "SOURCE_PREFIX -> URL_SUBSTRING". Add only real, checked
+# losses, and write the reason for each one in MISSING.md.
+
+# gaps:start (the gaps tool writes this block; do not edit it)
+path: gallery/trailer/8.html
+# gaps:end

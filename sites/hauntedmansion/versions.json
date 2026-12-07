@@ -1,0 +1,217 @@
+{
+ "generator": "WaybackSiteKit make_versions",
+ "note": "For each page: every distinct real capture, oldest first. The last one is the page. The build makes the PAGE HISTORY bar from this file.",
+ "pages": [
+  {
+   "page": "/",
+   "slug": "home",
+   "urls": [
+    "/",
+    "/index.html"
+   ],
+   "captures": 62,
+   "versions": [
+    {
+     "ts": "20030822003334",
+     "rel": "history/home/20030822003334.html",
+     "url": "/",
+     "original": "http://www.hauntedmansiongame.com:80/",
+     "wayback": "https://web.archive.org/web/20030822003334id_/http://www.hauntedmansiongame.com:80/",
+     "capture": "20030822003334/www.hauntedmansiongame.com/index.html",
+     "sha256": "bca6bf895c1af7d967ccb17f252bfe6c1196e2ead8e4ebf4c556e5140a3649e2",
+     "text_changed": true
+    },
+    {
+     "ts": "20031122102212",
+     "rel": "history/home/20031122102212.html",
+     "url": "/",
+     "original": "http://www.hauntedmansiongame.com:80/",
+     "wayback": "https://web.archive.org/web/20031122102212id_/http://www.hauntedmansiongame.com:80/",
+     "capture": "20031122102212/www.hauntedmansiongame.com/index.html",
+     "sha256": "41bdfdec5a01369ef5b46befd8dc1ba5209c5a523e99fa1939cb75fa99a19f7b",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/about.html",
+   "slug": "about_html",
+   "urls": [
+    "/about.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20030822004143",
+     "rel": "history/about_html/20030822004143.html",
+     "url": "/about.html",
+     "original": "http://www.hauntedmansiongame.com:80/about.html",
+     "wayback": "https://web.archive.org/web/20030822004143id_/http://www.hauntedmansiongame.com:80/about.html",
+     "capture": "20030822004143/www.hauntedmansiongame.com/about.html",
+     "sha256": "8d9312253cb7c2c92d245c015864e424a0a6681385e4b937425d466449a842f6",
+     "text_changed": true
+    },
+    {
+     "ts": "20040205024336",
+     "rel": "history/about_html/20040205024336.html",
+     "url": "/about.html",
+     "original": "http://www.hauntedmansiongame.com:80/about.html",
+     "wayback": "https://web.archive.org/web/20040205024336id_/http://www.hauntedmansiongame.com:80/about.html",
+     "capture": "20040205024336/www.hauntedmansiongame.com/about.html",
+     "sha256": "1fabe02f92815ace1226cbe1417bf305209ec3f1ad9791c59fa9555e0db3c3ae",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/faq.html",
+   "slug": "faq_html",
+   "urls": [
+    "/faq.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20030822004018",
+     "rel": "history/faq_html/20030822004018.html",
+     "url": "/faq.html",
+     "original": "http://www.hauntedmansiongame.com:80/faq.html",
+     "wayback": "https://web.archive.org/web/20030822004018id_/http://www.hauntedmansiongame.com:80/faq.html",
+     "capture": "20030822004018/www.hauntedmansiongame.com/faq.html",
+     "sha256": "ac5aff172e7ee9f889ef009396ae555b8f328afdd85f6a8eb05281bb8670c861",
+     "text_changed": true
+    },
+    {
+     "ts": "20031011045211",
+     "rel": "history/faq_html/20031011045211.html",
+     "url": "/faq.html",
+     "original": "http://www.hauntedmansiongame.com:80/faq.html",
+     "wayback": "https://web.archive.org/web/20031011045211id_/http://www.hauntedmansiongame.com:80/faq.html",
+     "capture": "20031011045211/www.hauntedmansiongame.com/faq.html",
+     "sha256": "28fb326de6664e4b309629fc427a0f2c83835e3dbd385be17e4bbe3c1fb80c00",
+     "text_changed": true
+    },
+    {
+     "ts": "20040325075347",
+     "rel": "history/faq_html/20040325075347.html",
+     "url": "/faq.html",
+     "original": "http://www.hauntedmansiongame.com:80/faq.html",
+     "wayback": "https://web.archive.org/web/20040325075347id_/http://www.hauntedmansiongame.com:80/faq.html",
+     "capture": "20040325075347/www.hauntedmansiongame.com/faq.html",
+     "sha256": "458d2bffc155fea5186b64b196c375cdb2055961d514756ea1242926b6799158",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery.html",
+   "slug": "gallery_html",
+   "urls": [
+    "/gallery.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20030822003435",
+     "rel": "history/gallery_html/20030822003435.html",
+     "url": "/gallery.html",
+     "original": "http://www.hauntedmansiongame.com:80/gallery.html",
+     "wayback": "https://web.archive.org/web/20030822003435id_/http://www.hauntedmansiongame.com:80/gallery.html",
+     "capture": "20030822003435/www.hauntedmansiongame.com/gallery.html",
+     "sha256": "978bc3ca977c870afb195ccffd6ae38ed4199b15133c9d35cd3c19cdf8d11881",
+     "text_changed": true
+    },
+    {
+     "ts": "20031002005746",
+     "rel": "history/gallery_html/20031002005746.html",
+     "url": "/gallery.html",
+     "original": "http://www.hauntedmansiongame.com:80/gallery.html",
+     "wayback": "https://web.archive.org/web/20031002005746id_/http://www.hauntedmansiongame.com:80/gallery.html",
+     "capture": "20031002005746/www.hauntedmansiongame.com/gallery.html",
+     "sha256": "86824c7fcb5a18e99ad21bcc170b2dd0ce41199921429897f04e391bb68ced30",
+     "text_changed": false
+    },
+    {
+     "ts": "20040205025609",
+     "rel": "history/gallery_html/20040205025609.html",
+     "url": "/gallery.html",
+     "original": "http://www.hauntedmansiongame.com:80/gallery.html",
+     "wayback": "https://web.archive.org/web/20040205025609id_/http://www.hauntedmansiongame.com:80/gallery.html",
+     "capture": "20040205025609/www.hauntedmansiongame.com/gallery.html",
+     "sha256": "b2fef4d64b76b18bc3cf8ba42b614ebe517bcc2b2e077ff0f1e65ce73cce165b",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/",
+   "slug": "gallery",
+   "urls": [
+    "/gallery/"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20030929002420",
+     "rel": "history/gallery/20030929002420.html",
+     "url": "/gallery/",
+     "original": "http://www.hauntedmansiongame.com:80/gallery/",
+     "wayback": "https://web.archive.org/web/20030929002420id_/http://www.hauntedmansiongame.com:80/gallery/",
+     "capture": "20030929002420/www.hauntedmansiongame.com/gallery/index.html",
+     "sha256": "8533ddd494f98bd6fee2fff50d2bcda3301292450d709d6b72c76a8bd3ef6954",
+     "text_changed": true
+    },
+    {
+     "ts": "20031204061539",
+     "rel": "history/gallery/20031204061539.html",
+     "url": "/gallery/",
+     "original": "http://www.hauntedmansiongame.com:80/gallery/",
+     "wayback": "https://web.archive.org/web/20031204061539id_/http://www.hauntedmansiongame.com:80/gallery/",
+     "capture": "20031204061539/www.hauntedmansiongame.com/gallery/index.html",
+     "sha256": "aaf010db745fc21af01c7f9f135e3028d490d8a5e5281c82467ecd12843ac52f",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/gallery/trailer/index.html",
+   "slug": "gallery-trailer-index_html",
+   "urls": [
+    "/gallery/trailer/index.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20031206184832",
+     "rel": "history/gallery-trailer-index_html/20031206184832.html",
+     "url": "/gallery/trailer/index.html",
+     "original": "http://www.hauntedmansiongame.com:80/gallery/trailer/index.html",
+     "wayback": "https://web.archive.org/web/20031206184832id_/http://www.hauntedmansiongame.com:80/gallery/trailer/index.html",
+     "capture": "20031206184832/www.hauntedmansiongame.com/gallery/trailer/index.html",
+     "sha256": "c91bf56174c8f143c7f85e0700776c209262fe4ee4f405762dbe1852d24839f6",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/interactive.html",
+   "slug": "interactive_html",
+   "urls": [
+    "/interactive.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20031005013538",
+     "rel": "history/interactive_html/20031005013538.html",
+     "url": "/interactive.html",
+     "original": "http://www.hauntedmansiongame.com:80/interactive.html",
+     "wayback": "https://web.archive.org/web/20031005013538id_/http://www.hauntedmansiongame.com:80/interactive.html",
+     "capture": "20031005013538/www.hauntedmansiongame.com/interactive.html",
+     "sha256": "652be318a77d3623ebf96da9ad8ea426bf63472230348f142d4dc7d847084469",
+     "text_changed": true
+    }
+   ]
+  }
+ ]
+}

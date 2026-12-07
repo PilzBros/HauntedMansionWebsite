@@ -1,0 +1,132 @@
+# Settings of the site "hauntedmansion" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "hauntedmansion"
+name = "The Haunted Mansion Game Archive"
+game = "The Haunted Mansion"
+host = "hauntedmansion.pilzbros.com"
+original_hosts = ["hauntedmansiongame.com"]
+language = "en"
+hugo = true
+case_insensitive = false
+ignore_query = []
+origin = ""
+
+[official]
+# The microsite of TDK Mediactive. The first capture is from 2003-08-22 and
+# the last microsite page is from 2004-04-10. From 2004-04-14 the host showed
+# the game catalog of a different publisher, and from 2006 it showed spam.
+start = "2003-08-01"
+end = "2004-04-13"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Disney and TDK Mediactive, Inc."
+companies = ["Disney", "TDK Mediactive"]
+wayback = "https://web.archive.org/web/2003/http://www.hauntedmansiongame.com/"
+
+[theme]
+# Colours of the 2003 site: black page, brown frame, dark red header,
+# parchment scroll.
+header_bg = "#58081A"
+header_fg = "#E8DDB5"
+body_bg = "#120A06"
+body_fg = "#B7AD8D"
+link = "#E0C46C"
+accent = "#C8A04A"
+old_bg = "#3A1A0C"
+off_bg = "#4A3A22"
+off_border = "#765A2F"
+hover_bg = "#3E2A14"
+rule = "#765A2F"
+cur_tag = "#F2E6C0"
+highlight = "#FFD86A"
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "100%"
+
+[banner]
+label = "UNOFFICIAL ARCHIVE &mdash; NOT A DISNEY OR TDK MEDIACTIVE WEBSITE"
+era = "2003 and 2004"
+text = "This site is an unofficial fan recreation of <b>hauntedmansiongame.com</b>, the official website for the game <i>The Haunted Mansion</i> as it was in 2003 and 2004. We rebuilt it from captures in the {wayback_link}. Disney and TDK Mediactive do not host or endorse this site. Many files of the old site are missing. <i>The Haunted Mansion</i> is &copy; Disney. The original site content is &copy; TDK Mediactive, Inc."
+
+[seo]
+site_name = "The Haunted Mansion Game Archive"
+title_suffix = " | The Haunted Mansion Game Archive"
+image = "/share.png"                  # made from the art of the site
+home_description = "An unofficial archive of hauntedmansiongame.com, the official website of the game The Haunted Mansion from 2003 and 2004, rebuilt from Internet Archive captures."
+default_description = "A page from the official website of the game The Haunted Mansion from 2003 and 2004, rebuilt from Internet Archive captures."
+noindex = ["404.html"]
+
+[seo.game]
+name = "The Haunted Mansion"
+platform = "PlayStation 2, Xbox, Nintendo GameCube"
+date_published = "2003"
+developer = "High Voltage Software"
+publisher = "TDK Mediactive"
+
+[[seo.descriptions]]
+prefix = "gallery/"
+text = "A window of the gallery on the official website of the game The Haunted Mansion, from Internet Archive captures."
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+not_real_titles = []                  # title text of captures that are not real pages
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 0
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+exclude = []                          # path prefixes with no history (forums)
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+
+[placeholders]
+enabled = true                        # many images of the site were not archived
+flash = true                          # four Flash movies of the pages were not archived
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+
+[crosslinks]
+enabled = true
+
+[contents]
+# The Flash menu of the home page (nav_top_index.swf) is lost, and the
+# gallery opened in small windows. The contents page gives a link to each
+# recovered page. We wrote it; it is not part of the old site.
+enabled = true
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = [
+  ["/", "Main pages"],
+  ["/gallery/trailer/", "Gallery: trailer window"],
+  ["/gallery/", "Gallery: screenshot window"],
+]
+labels = { "/" = "Home page (Flash)", "/about.html" = "About the game", "/faq.html" = "FAQ", "/gallery.html" = "Gallery: screenshots and trailers", "/interactive.html" = "Interactive: the Mind Reader (Flash)", "/gallery/" = "Screenshot 1 (first page of the window)", "/gallery/index.html__image-1.html" = "Screenshot 1", "/gallery/index.html__image-2.html" = "Screenshot 2", "/gallery/index.html__image-4.html" = "Screenshot 4", "/gallery/index.html__image-5.html" = "Screenshot 5", "/gallery/index.html__image-6.html" = "Screenshot 6", "/gallery/index.html__image-7.html" = "Screenshot 7", "/gallery/trailer/index.html" = "Trailer (Flash video)" }
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[download]
+scope = ["hauntedmansiongame.com"]
+match_type = "domain"
+# Skip the other subdomains (parked pages) and the files of the later owners
+# of the domain: the game catalog of a different publisher (2004 to 2005) and
+# the spam and WordPress sites (2006 to 2026). The raw store keeps them.
+exclude = ['^https?://(?!(www\.)?hauntedmansiongame\.com[:/])', '^https?://(www\.)?hauntedmansiongame\.com(:80)?/(css/|js/|wp-|\.well-known/|favicon\.ico|loader\.swf|nav\.swf|t2_logointro\.swf|px\.js|robots\.txt|index\.php|search_caf\.php|tg\.php|page\.php|privacy_policy\.php|secondary_feed/|sitemap\.xml)']

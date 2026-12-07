@@ -1,0 +1,257 @@
+{
+ "generator": "WaybackSiteKit place",
+ "note": "Files in static/ that the place tool wrote: original address, capture time and SHA-256. 'queries' maps a page and its query string to a file. 'history_files' maps the files of old versions.",
+ "files": {
+  "/attributes.css": {
+   "original": "http://www.hauntedmansiongame.com:80/attributes.css",
+   "ts": "20030827054955",
+   "sha256": "9bcab9c7e40a1e77484e8edd988423c67b4813c0cbc0526fe7ff2f9b9e95b702",
+   "wayback": "https://web.archive.org/web/20030827054955id_/http://www.hauntedmansiongame.com:80/attributes.css"
+  },
+  "/flash_home.swf": {
+   "original": "http://www.hauntedmansiongame.com:80/flash_home.swf",
+   "ts": "20030901075322",
+   "sha256": "f39b8f3fc6816a347112abcbcdcaa4de9be5b104f0f46adf32d656ea3802efb2",
+   "wayback": "https://web.archive.org/web/20030901075322id_/http://www.hauntedmansiongame.com:80/flash_home.swf"
+  },
+  "/gallery/index.html__image-1.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=1",
+   "ts": "20031015114609",
+   "sha256": "aaf010db745fc21af01c7f9f135e3028d490d8a5e5281c82467ecd12843ac52f",
+   "wayback": "https://web.archive.org/web/20031015114609id_/http://www.hauntedmansiongame.com:80/gallery/?image=1"
+  },
+  "/gallery/index.html__image-2.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=2",
+   "ts": "20031206184210",
+   "sha256": "1f05ccabdd7904fd6f5ea82f2ab34f35d1be9300ab33aed0019fa2fce4daa082",
+   "wayback": "https://web.archive.org/web/20031206184210id_/http://www.hauntedmansiongame.com:80/gallery/?image=2"
+  },
+  "/gallery/index.html__image-4.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=4",
+   "ts": "20031208201309",
+   "sha256": "e10cec21828dbaa287759cb2ec57fc03f0462308e5d594159a3fce2ec08e1ecd",
+   "wayback": "https://web.archive.org/web/20031208201309id_/http://www.hauntedmansiongame.com:80/gallery/?image=4"
+  },
+  "/gallery/index.html__image-5.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=5",
+   "ts": "20031215085236",
+   "sha256": "56cb9ee8f610d35bfad4eea5cf6266dfcc05051f682cca3389b375caac3e6b43",
+   "wayback": "https://web.archive.org/web/20031215085236id_/http://www.hauntedmansiongame.com:80/gallery/?image=5"
+  },
+  "/gallery/index.html__image-6.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=6",
+   "ts": "20031015115020",
+   "sha256": "3aad1d1949537d483ce755c668eadbdc3970892ce006e43a25e719324227ff1e",
+   "wayback": "https://web.archive.org/web/20031015115020id_/http://www.hauntedmansiongame.com:80/gallery/?image=6"
+  },
+  "/gallery/index.html__image-7.html": {
+   "original": "http://www.hauntedmansiongame.com:80/gallery/?image=7",
+   "ts": "20031014042430",
+   "sha256": "1f401f88757ac7fa97754a05a3f316fc375fab6bd2b75fcb96ff386085141b9c",
+   "wayback": "https://web.archive.org/web/20031014042430id_/http://www.hauntedmansiongame.com:80/gallery/?image=7"
+  },
+  "/hm_trailer2.mp4": {
+   "original": "http://www.hauntedmansiongame.com:80/hm_trailer2.mp4",
+   "ts": "20031009114403",
+   "sha256": "ede69f8f418661252e2f80a5bac19c3f6e4f7e2d6b15beb54dc1be3c81a859b3",
+   "wayback": "https://web.archive.org/web/20031009114403id_/http://www.hauntedmansiongame.com:80/hm_trailer2.mp4"
+  },
+  "/hm_trailer3.mp4": {
+   "original": "http://www.hauntedmansiongame.com:80/hm_trailer3.mp4",
+   "ts": "20031009115349",
+   "sha256": "edeccaec4c947f1fa0bd7c5f4271c4c1f8378f26d52bfdc2f849a319723b88bb",
+   "wayback": "https://web.archive.org/web/20031009115349id_/http://www.hauntedmansiongame.com:80/hm_trailer3.mp4"
+  },
+  "/img/about_frame_02.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/about_frame_02.jpg",
+   "ts": "20031114163422",
+   "sha256": "26b97e425a785be5036a98cac0d708af3decfbd8d075fbed7f9c2fbe222e4642",
+   "wayback": "https://web.archive.org/web/20031114163422id_/http://www.hauntedmansiongame.com:80/img/about_frame_02.jpg"
+  },
+  "/img/about_frame_05.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/about_frame_05.jpg",
+   "ts": "20031114172633",
+   "sha256": "2723ba154aef9f9eef848b8035a05e2744524c22193bde01859945fbb61693a4",
+   "wayback": "https://web.archive.org/web/20031114172633id_/http://www.hauntedmansiongame.com:80/img/about_frame_05.jpg"
+  },
+  "/img/about_gba_pic_2.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/about_gba_pic_2.jpg",
+   "ts": "20031114180850",
+   "sha256": "ad7848e34741fc3a53cd10e5e40d0a2d1bc4a359659b1e08a1d4762afc51465e",
+   "wayback": "https://web.archive.org/web/20031114180850id_/http://www.hauntedmansiongame.com:80/img/about_gba_pic_2.jpg"
+  },
+  "/img/about_gba_pic_3.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/about_gba_pic_3.jpg",
+   "ts": "20031114184307",
+   "sha256": "5217ead694666ef73c5c06e229f5283a4022768348683e64395f997830c02a67",
+   "wayback": "https://web.archive.org/web/20031114184307id_/http://www.hauntedmansiongame.com:80/img/about_gba_pic_3.jpg"
+  },
+  "/img/about_gba_pic_4.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/about_gba_pic_4.jpg",
+   "ts": "20031114185901",
+   "sha256": "9b5b92c679f0c9f55f615ad926347a837dc296406b0db391ec72f9fb642caa7b",
+   "wayback": "https://web.archive.org/web/20031114185901id_/http://www.hauntedmansiongame.com:80/img/about_gba_pic_4.jpg"
+  },
+  "/img/curve_bottom.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/curve_bottom.gif",
+   "ts": "20031114192309",
+   "sha256": "11c8e0d7814c06cd208f350256565322f84018d70614f376e74cef8da0bfa568",
+   "wayback": "https://web.archive.org/web/20031114192309id_/http://www.hauntedmansiongame.com:80/img/curve_bottom.gif"
+  },
+  "/img/gall_button_2.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/gall_button_2.jpg",
+   "ts": "20031114200834",
+   "sha256": "d2b05f322246f43d94b76d42b8f579ea463af98b07a95c2bf0111c81760133ff",
+   "wayback": "https://web.archive.org/web/20031114200834id_/http://www.hauntedmansiongame.com:80/img/gall_button_2.jpg"
+  },
+  "/img/gall_plaque_1.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/gall_plaque_1.gif",
+   "ts": "20031114204841",
+   "sha256": "2ae6380dd51afa00d8c4d60bca92f132d9f32b09b6f290e08987fabc0cd80fc3",
+   "wayback": "https://web.archive.org/web/20031114204841id_/http://www.hauntedmansiongame.com:80/img/gall_plaque_1.gif"
+  },
+  "/img/gall_plaque_12.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/gall_plaque_12.gif",
+   "ts": "20031114205814",
+   "sha256": "c8a23d23f519e77e69ddae3ef67dbdc13f641f06a1a8bace9097ca8574a88a95",
+   "wayback": "https://web.archive.org/web/20031114205814id_/http://www.hauntedmansiongame.com:80/img/gall_plaque_12.gif"
+  },
+  "/img/gall_plaque_2.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/gall_plaque_2.gif",
+   "ts": "20031114215835",
+   "sha256": "b772df035d95b83312c165db0506336b4953e28232fc9d14cfbb950ce5878243",
+   "wayback": "https://web.archive.org/web/20031114215835id_/http://www.hauntedmansiongame.com:80/img/gall_plaque_2.gif"
+  },
+  "/img/gray_bar.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/gray_bar.gif",
+   "ts": "20030830112350",
+   "sha256": "d9024b84641cf87ed238855d72a878a445e8d3178a2abaf45e7186847952fe15",
+   "wayback": "https://web.archive.org/web/20030830112350id_/http://www.hauntedmansiongame.com:80/img/gray_bar.gif"
+  },
+  "/img/header_02.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/header_02.gif",
+   "ts": "20031114220224",
+   "sha256": "b2ca1177a0599b4670463299edb7f664cbe48911016d3217c87fe6bd122883e8",
+   "wayback": "https://web.archive.org/web/20031114220224id_/http://www.hauntedmansiongame.com:80/img/header_02.gif"
+  },
+  "/img/microsite_header_776.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/microsite_header_776.gif",
+   "ts": "20031114234006",
+   "sha256": "7a200ec81dfb1231e1622915992aee7c48b1881d10049a189d296ccfcde3075c",
+   "wayback": "https://web.archive.org/web/20031114234006id_/http://www.hauntedmansiongame.com:80/img/microsite_header_776.gif"
+  },
+  "/img/pic_4_faq3.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/pic_4_faq3.jpg",
+   "ts": "20031115002221",
+   "sha256": "c02886a80405a03d844f1ee56ecb4d7183d34c355d1b7b71a78b4821e25f0b75",
+   "wayback": "https://web.archive.org/web/20031115002221id_/http://www.hauntedmansiongame.com:80/img/pic_4_faq3.jpg"
+  },
+  "/img/scroll_base_3.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/img/scroll_base_3.jpg",
+   "ts": "20031115004144",
+   "sha256": "71e324ddf57eddc089031a2a2d9d537a31b5dd522e0297e95d3d960d7f605eb6",
+   "wayback": "https://web.archive.org/web/20031115004144id_/http://www.hauntedmansiongame.com:80/img/scroll_base_3.jpg"
+  },
+  "/img/scroll_chrome.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/scroll_chrome.gif",
+   "ts": "20031115005615",
+   "sha256": "357691736b6d6e19483e55a033478e88ac06fdf5aa5f72c6d3d8f15cbc8e29aa",
+   "wayback": "https://web.archive.org/web/20031115005615id_/http://www.hauntedmansiongame.com:80/img/scroll_chrome.gif"
+  },
+  "/img/scroll_chrome2.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/scroll_chrome2.gif",
+   "ts": "20031115011225",
+   "sha256": "cdde692aecc38267a006c6eee4bd52759894551a9ed872c3fd8786f971a59088",
+   "wayback": "https://web.archive.org/web/20031115011225id_/http://www.hauntedmansiongame.com:80/img/scroll_chrome2.gif"
+  },
+  "/img/scroll_top.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/scroll_top.gif",
+   "ts": "20031115014234",
+   "sha256": "dac895e52fb3570a71175b9f106550da06dc76af99369595dd37e77935ea59c3",
+   "wayback": "https://web.archive.org/web/20031115014234id_/http://www.hauntedmansiongame.com:80/img/scroll_top.gif"
+  },
+  "/img/scroll_top_shadow.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/scroll_top_shadow.gif",
+   "ts": "20031115015848",
+   "sha256": "df5201612bfe9027bdf8c1bd28cb5fcae004bb1bb8b62535c6b774dc10180b61",
+   "wayback": "https://web.archive.org/web/20031115015848id_/http://www.hauntedmansiongame.com:80/img/scroll_top_shadow.gif"
+  },
+  "/img/spacer_squigly.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/spacer_squigly.gif",
+   "ts": "20031115021923",
+   "sha256": "d397800a6dd3c93c9c4721dd76d2330b908430e1de51dd4185626bf98653b25e",
+   "wayback": "https://web.archive.org/web/20031115021923id_/http://www.hauntedmansiongame.com:80/img/spacer_squigly.gif"
+  },
+  "/img/title_about.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/title_about.gif",
+   "ts": "20031115023836",
+   "sha256": "be10c07de44f3dee2e4a30c77db09bb2f0d8f169a3e3226b9ba96d303c22851a",
+   "wayback": "https://web.archive.org/web/20031115023836id_/http://www.hauntedmansiongame.com:80/img/title_about.gif"
+  },
+  "/img/title_plaque_gallery.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/img/title_plaque_gallery.gif",
+   "ts": "20031115025625",
+   "sha256": "72dbadba0f279386eb76028ca4e954c30b3629fcf974ab3df399c4a47efa14b3",
+   "wayback": "https://web.archive.org/web/20031115025625id_/http://www.hauntedmansiongame.com:80/img/title_plaque_gallery.gif"
+  },
+  "/mindreader.swf": {
+   "original": "http://www.hauntedmansiongame.com:80/mindreader.swf",
+   "ts": "20040401195618",
+   "sha256": "054e03f663481d3a6bc77bf112189a22defb032606a4240ac4960fac1ff2f080",
+   "wayback": "https://web.archive.org/web/20040401195618id_/http://www.hauntedmansiongame.com:80/mindreader.swf"
+  },
+  "/nav_top.swf": {
+   "original": "http://www.hauntedmansiongame.com:80/nav_top.swf",
+   "ts": "20030831082227",
+   "sha256": "200328b5f806fa7a8522f9866ef816522d7c013fa84aaaa52ed3f3ca5ce32ab5",
+   "wayback": "https://web.archive.org/web/20030831082227id_/http://www.hauntedmansiongame.com:80/nav_top.swf"
+  },
+  "/us/images/esrb_privacy_link.jpg": {
+   "original": "http://www.hauntedmansiongame.com:80/us/images/esrb_privacy_link.jpg",
+   "ts": "20031115030829",
+   "sha256": "cf3c00ac79de07dcf591064d68439470dace54a46a230aa951a70fba4739e221",
+   "wayback": "https://web.archive.org/web/20031115030829id_/http://www.hauntedmansiongame.com:80/us/images/esrb_privacy_link.jpg"
+  },
+  "/us/images/transparent.gif": {
+   "original": "http://www.hauntedmansiongame.com:80/us/images/transparent.gif",
+   "ts": "20031115033409",
+   "sha256": "171922e1429102f5a0b838bb68f6f49d7267a9d7374afe8c89eaca4b05af762b",
+   "wayback": "https://web.archive.org/web/20031115033409id_/http://www.hauntedmansiongame.com:80/us/images/transparent.gif"
+  },
+  "/us/swf_new/nav_hm.swf": {
+   "original": "http://www.hauntedmansiongame.com:80/us/swf_new/nav_hm.swf?clue=2",
+   "ts": "20040110081918",
+   "sha256": "d952810689ba47d2afba27d953c6598b33b6d3c0e691897b35d74f44fa734f75",
+   "wayback": "https://web.archive.org/web/20040110081918id_/http://www.hauntedmansiongame.com:80/us/swf_new/nav_hm.swf?clue=2"
+  }
+ },
+ "queries": {
+  "/gallery/": {
+   "image=1": {
+    "file": "/gallery/index.html__image-1.html",
+    "ts": "20031015114609"
+   },
+   "image=2": {
+    "file": "/gallery/index.html__image-2.html",
+    "ts": "20031206184210"
+   },
+   "image=4": {
+    "file": "/gallery/index.html__image-4.html",
+    "ts": "20031208201309"
+   },
+   "image=5": {
+    "file": "/gallery/index.html__image-5.html",
+    "ts": "20031215085236"
+   },
+   "image=6": {
+    "file": "/gallery/index.html__image-6.html",
+    "ts": "20031015115020"
+   },
+   "image=7": {
+    "file": "/gallery/index.html__image-7.html",
+    "ts": "20031014042430"
+   }
+  }
+ },
+ "history_files": {}
+}

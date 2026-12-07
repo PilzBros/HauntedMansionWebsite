@@ -1,0 +1,5 @@
+# Hugo settings. The kit build sets baseURL from site.toml.
+baseURL = "https://hauntedmansion.pilzbros.com/"
+languageCode = "en-us"
+title = "The Haunted Mansion Archive"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
