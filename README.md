@@ -56,30 +56,3 @@ The output goes into `sites/hauntedmansion/public`. The build adds the archive n
 | Environment variables | `HUGO_VERSION=0.131.0`, `PYTHON_VERSION=3.11` |
 | Build watch paths | `sites/hauntedmansion/*`, `kit/*` |
 | Custom domain | `hauntedmansion.pilzbros.com` |
-
-## Update the recovered data
-
-The raw Internet Archive data is not in this repo. To get it again, use the kit tools:
-
-1. Set `WSK_RAW_STORE` to the raw store folder.
-2. Get the capture index: `bash kit/wsk.sh cdx hauntedmansion`.
-3. Download the captures: `bash kit/wsk.sh download hauntedmansion --mime any --status 200,301,302,404`.
-4. Make the page versions: `bash kit/wsk.sh make_versions hauntedmansion`.
-5. Put the files into `static/`: `bash kit/wsk.sh place hauntedmansion`.
-6. Build the site and examine the result.
-
-## Repo picture
-
-GitHub has no API for the repo picture. To set it, upload `social-preview.png` one time in the repo settings (**Settings > General > Social preview**). The same art is the share image of the site (`static/share.png`).
-
-## Commits
-
-Each commit must have the author and the committer in `.commit-identity`. The kit hook checks this. Install the hook one time in each clone:
-
-```bash
-bash kit/install_hooks.sh
-```
-
-## Kit
-
-The `kit/` folder is a pinned copy of WaybackSiteKit. Do not change it here. Change the kit repo, make a new version, and then do `bash kit/sync_kit.sh <version>`.
