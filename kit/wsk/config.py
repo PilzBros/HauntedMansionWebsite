@@ -173,9 +173,15 @@ class Site:
 
     @property
     def base_url(self):
-        env = os.environ.get("SITE_URL")
-        if env:
+        env = (os.environ.get("SITE_URL") or "").strip()
+        if env.lower().startswith(("http://", "https://")):
             return env.rstrip("/")
+        if env:
+            # A value that is not an address (for example a build platform
+            # that sets SITE_URL for its own use) would make each link of the
+            # site relative to that value, and the link check would fail.
+            print("warning: SITE_URL=%r is not an http:// or https:// address; "
+                  "the build uses [site] host from site.toml" % env, file=sys.stderr)
         host = self.cfg["site"]["host"]
         return ("https://" + host) if host else "http://localhost"
 

@@ -28,7 +28,8 @@
 # PAGE HISTORY bar or the latest captures.
 #
 # Environment:
-#   SITE_URL   the address of the site (default: https://<host> from site.toml)
+#   SITE_URL   the address of the site, with http:// or https:// (default:
+#              https://<host> from site.toml; a value with no http:// or https:// is ignored)
 #   PYTHON     the Python 3.11+ program (default: python3)
 #   HUGO       the Hugo program (default: hugo)
 set -euo pipefail
