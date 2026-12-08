@@ -8,14 +8,14 @@ On the site, each image that is missing shows as a box in the colours of the sit
 
 ## Flash movies
 
-- **`nav_top_index.swf`**: the menu bar of the home page. Thus, the home page has no menu. To open the other pages, use the contents page (`/contents/`). We wrote the contents page. It is not part of the original site. The archive notice at the top of each page links to it.
+- **`nav_top_index.swf`**: the menu bar of the home page. In its place, the home page shows a menu that we made, with the text MENU (NOT ORIGINAL). It has the same links as the menu bar of the other pages. The contents page (`/contents/`) also has a link to each recovered page. We wrote the menu and the contents page. They are not part of the original site. The archive notice at the top of each page links to the contents page.
 - **`about_flash.swf`**: the movie in the picture frame of the About page.
 - **`faq.swf`**: the questions and answers of the FAQ page, in the latest version (March 2004). The text of that version was in this movie, thus the page now shows only its menu bar and a box. The two older versions (2003) have only the text "Coming Soon".
 - **`gallery/trailer/gameplay_video.swf`**: the gameplay video of the trailer window. The two trailers of the Gallery page (`hm_trailer2.mp4` and `hm_trailer3.mp4`) are on the site.
 
 We have these Flash movies, and they play with Ruffle:
 
-- `flash_home.swf`: the large movie of the home page. Click the play button to start it.
+- `flash_home.swf`: the large movie of the home page. It starts when the page opens. When the browser blocks sound, the movie plays with no sound until you click it.
 - `nav_top.swf`: the menu bar of the other pages.
 - `us/swf_new/nav_hm.swf`: the menu bar of the latest FAQ page (March 2004).
 - `mindreader.swf`: the Mind Reader game of the Interactive page.

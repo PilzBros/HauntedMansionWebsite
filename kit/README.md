@@ -163,16 +163,17 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | Step | Tool | Function |
 | --- | --- | --- |
 | 1 | Hugo | Makes the site from `sites/<site>/`. |
-| 2 | `normalize_charset` | Changes all pages to UTF-8. |
+| 2 | `normalize_charset` | Changes all pages, scripts and style sheets to UTF-8. |
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
-| 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
-| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
+| 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site and links to FTP files (`ftp://`) to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
+| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. `[contents] intro` replaces the text below the heading. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
 | 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. |
 | 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
 | 7b | `placeholders` | Shows a box with the alt text for each image that was not archived. Only when `[placeholders] enabled = true`. |
 | 8 | `banner` | Adds the archive notice to each page. |
 | 8b | `frames` | Adds a thin archive notice row to each frame set. A page in a frame of our frame set hides its notice and its PAGE HISTORY bar. See [Frame sets](#frame-sets). |
+| 8c | `compat` | Adds the style sheets of `[[compat]]` to the pages that they select. |
 | 9 | `flash` | Adds the Ruffle Flash player to the pages that have Flash, and to the pages with a Flash detection script (for example `MM_FlashDispatch`). |
 | 10 | `linkcheck` | Fails when an internal link or an anchor is broken. |
 | 11 | `seo_check` | Fails when an indexable page has no title, description or canonical address, or when the sitemap is not correct. |
@@ -213,6 +214,7 @@ The free plan allows 20,000 files for each site and 25 MiB for each file. Put fi
 - Each page shows its latest *real* capture from the official dates of the site.
 - Maintenance, redirect, login, error, parked and spam captures are not real. `[versions]` in `site.toml` tells the kit how to find them.
 - A frame set and an archived redirect page (`<meta http-equiv="refresh">`) are real pages, also with little text. When all captures of a page are short (a menu in a frame), the short captures are real.
+- Some old pages have no `<body>` tag, because a script writes it (for example `writeBody();`). On these pages, the archive notice and the PAGE HISTORY bar go directly after `</head>`. This is where the browser starts the body.
 - A text/html capture at the address of a file (for example `.gif`, `.jpg`, `.swf` or `.js`) is not a page. It is an error page or a redirect page of the server.
 - Set `[versions] redirects_are_pages = false` when a redirect must not be a version. Then a page that only sends the browser on at once (refresh of 0 seconds, almost no text) is not real.
 - An archived redirect page of 0 or 1 seconds is not indexed and is not in the sitemap. The build changes its address to our page, as it does for links.
@@ -230,7 +232,24 @@ Many old sites use frame sets with small frames of a fixed size and no scroll ba
 
 - Each frame set gets one more row at the top, 26 pixels high (`[frames] height`). This row has the label of the archive notice, a link to the full notice, and PAGE HISTORY links for the frame set and for each frame that has older versions. The links open in the full window.
 - A page in a frame of our frame set hides its notice and its bar. When the page opens alone, or with no JavaScript, it shows the full notice and bar.
+- A frame set in `[[frames.fixed]]` keeps its old size in a large window. It shows in the middle, below the notice row, with the `[frames] fill` colour around it. Use this for frame sets that the old site opened in a small pop-up window, for example:
+
+  ```toml
+  [[frames.fixed]]
+  regex = "(^|/)(past|future)\\.html$"
+  width = 700
+  height = 500
+  ```
+
 - The archived files do not change. Set `[frames] enabled = false` to keep the frame sets as they are.
+
+### Pop-up windows
+
+Set `[localize] popups = "same-window"` to open the pop-up windows of the old site (`window.open`) in the full window. When the page has a frame with the name of the pop-up, the address opens in that frame. Pop-up blockers stop many old pop-ups, so this is often the better choice.
+
+### Old versions and `<base>`
+
+An old version in `/history/` is not in the folder of its original address. Thus it gets `<base href>`, so that its relative links still work. Its links to its own anchors (`href="#"`, `href="#top"`) get the address of the file, because with `<base>` the browser sends `#` to the base folder. The latest version of a page is in the folder of its original address, so it gets no `<base>`.
 
 ## Files, query pages and old servers
 
@@ -248,6 +267,7 @@ Settings for old servers, in `[site]` and `[versions]`:
 - `origin`: the start of the Wayback links, for example `"http://www.microsoft.com"`.
 - `index_to_dir = "always"`: `dir/default.asp`, `dir/index.html` and the like are the page `dir/`, also when `dir/` has no capture. The other addresses get redirect pages.
 - `[download] scope` and `exclude` also set which pages belong to the site. On a shared host, put only the folder of the site in `scope`.
+- `[download] store_only`: patterns of addresses that go into the raw store but not on the site. The download tool gets them, and the other tools skip them. Use it for a second address form of the same pages, for example the template addresses of a content system (`/Templates/Page.aspx?ID=...`) when the site also has the normal addresses.
 
 ### More than one original site on one host
 
@@ -287,11 +307,37 @@ scope = ["game.example.com", "big.example.com/games/game2"]
 - The links, the SEO original address and the Wayback links of the pages in `/games/game2/` use `big.example.com`. The other pages use `game.example.com`.
 - If the first host also has pages in that folder, the two sites collide. Find this before you build.
 
+Some sites moved from host to host, and kept the same paths on each host. For example, the same `/us/guide/` pages were on `simcity.ea.com` in 2001 and on `simcity3000unlimited.ea.com` from 2002. Put the old hosts in `moved_hosts`:
+
+```toml
+[site]
+original_hosts = ["new.example.com", "old.example.com"]
+moved_hosts = ["old.example.com"]
+
+[download]
+scope = ["new.example.com", "old.example.com/us/"]
+```
+
+- The captures of each host at the same path are versions of one page.
+- A moved host does not own its scope folder. The links of all pages resolve on the first host.
+- The SEO original address of a page is its latest capture, on the host of that capture.
+
 ## Missing content
 
 ### Images that were not archived
 
-Old crawls often kept a page but not its images. Then the browser shows a broken-image icon for each image. Set `[placeholders] enabled = true` to show a box of the same size in the site colours, with the alt text of the image. Also set `[placeholders] flash = true` to show a box of the same size for each Flash movie (`<object>` or `<embed>`) whose `.swf` file was not archived. Without it, the Flash player shows a large error panel. The box removes the link to the missing file, thus the `gaps` tool does not find it. Write these files in `MISSING.md` yourself. The build changes only the output; `captures/` and `static/` do not change. The links around the images stay. A small script does the same for rollover images that a page script loads.
+Old crawls often kept a page but not its images. Then the browser shows a broken-image icon for each image. Set `[placeholders] enabled = true` to show a box of the same size in the site colours, with the alt text of the image. Also set `[placeholders] flash = true` to show a box of the same size for each Flash movie (`<object>` or `<embed>`) whose `.swf` file was not archived. Without it, the Flash player shows a large error panel. The box removes the link to the missing file, thus the `gaps` tool does not find it. Write these files in `MISSING.md` yourself. To get the list of these files, build with `WSK_PLACEHOLDER_LIST=<file>`. The file gets one line for each missing image or Flash movie and each page that uses it (spacer images are not in the list). The build changes only the output; `captures/` and `static/` do not change. The links around the images stay. A small script does the same for rollover images that a page script loads.
+
+A spacer image (for example `clear.gif`, or an image of 2 pixels or less) gets a transparent placeholder with no box. When a site uses a spacer image with a different name, put the file name in `[placeholders] spacers`, for example `spacers = ["P2.gif"]`.
+
+When the menu of a page was a Flash movie that was not archived, the page has no menu. Then add `[placeholders.menus]`. The key is the file name of the `.swf` file. The value is a list of `[label, address]` pairs. That movie then becomes a bar of the same size with these links, and with the text **MENU (NOT ORIGINAL)**. This needs `[placeholders] flash = true`. The link check examines the addresses. Write in `MISSING.md` that the menu is not original. For example:
+
+```toml
+[placeholders.menus]
+"nav_top_index.swf" = [["HOME", "/index.html"], ["ABOUT THE GAME", "/about.html"]]
+```
+
+An image from an FTP server (`src="ftp://..."`) also gets a box. Browsers do not load images from FTP servers, thus such an image cannot show.
 
 ### Missing addresses
 
@@ -342,9 +388,9 @@ Some sites had a sister site from the same agency, with the same paths, for exam
 - In `manifest.json`, each sister file has `"substitute": true`, its real address (`original`) and the address that the page used (`substitute_for`).
 - The tool writes the list of sister files in a block of `MISSING.md`. Thus, nobody thinks that they are captures of our hosts.
 
-### Downloads on another host
+### Files on another host
 
-Old download pages often link to files on a different host, for example `download.microsoft.com`. To keep these files and to link them to their captures:
+Old download pages often link to files on a different host, for example `download.microsoft.com`. Some pages also show an image from a different host, for example a logo in the footer. When that host is not available, the browser waits for the image. To keep these files and to link them to their captures:
 
 1. Find the files and get their CDX rows. The rows go to `sites/<site>/cdx/external.cdx`:
 
@@ -358,7 +404,7 @@ Old download pages often link to files on a different host, for example `downloa
    bash kit/wsk.sh download <site> --external
    ```
 
-3. Put the host in `[localize] wayback_hosts` in `site.toml`. The build then changes each link to a file with a capture into a link to that capture. A link to a file with no capture does not change. Write these files in `MISSING.md`.
+3. Put the host in `[localize] wayback_hosts` in `site.toml`. The build then changes each link to a file, and each image address, with a capture into a link to that capture. It uses the latest capture at or before the time of the page, else the first capture after it. A link to a file with no capture does not change. Write these files in `MISSING.md`.
 
 ## Cross-links
 
@@ -385,9 +431,12 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[banner]` | Label and era of the archive notice. |
 | `[seo]` | Site name, title suffix, share image, descriptions, game data, languages. |
 | `[versions]` | Version limit, session-code patterns, markers of captures that are not real. |
-| `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. |
-| `[flash]` | Address of the Ruffle script. |
-| `[frames]` | `enabled` and `height` of the notice row of frame sets. |
+| `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. `[placeholders.menus]`: menus of links for lost Flash menus. |
+| `[flash]` | Address of the Ruffle script, and the Ruffle `autoplay` and `unmute_overlay` settings. Set `autoplay = "on"` and `unmute_overlay = "hidden"` when the menus of a site are Flash movies with sound. Without these settings, such a menu shows only a play button. |
+| `[localize]` | `wayback_hosts` for files on other hosts; `popups = "same-window"` to open pop-up windows in the full window. |
+| `[frames]` | `enabled` and `height` of the notice row of frame sets; `fill` and `[[frames.fixed]]` for frame sets of a fixed size. |
+| `[[compat]]` | Style sheets and scripts for pages whose old scripts (for Internet Explorer 4 or Netscape 4) do not run in modern browsers, for example to show hidden text. See `wsk/compat.py`. |
+| `[charset]` | The charset of pages that declare none: `default` (Windows-1252), and `prefixes` for folders, for example `{ "/korea/" = "cp949" }`. A page that declares a charset is read with it. |
 | `[checks]` | File limit and extra issue-name patterns. |
 | `[gaps]` | Path parts of server programs, for the `gaps` tool. |
 | `[download]` | Hosts and paths to download, and patterns to skip. |

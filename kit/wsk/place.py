@@ -306,12 +306,18 @@ def main():
     # 2. Query pages.
     qmap, qfiles = {}, {}
     for (path, query), recs in sorted(queries.items()):
-        real = []
+        real, short = [], []
         for r in sorted(recs, key=lambda r: r["_ts"]):
             with open(os.path.join(sdir, r["stored"]), "rb") as fh:
-                ok, _ = is_real(site, fh.read(), r["_ts"], vol)
+                ok, why = is_real(site, fh.read(), r["_ts"], vol)
             if ok:
                 real.append(r)
+            elif why == "too little text":
+                short.append(r)
+        if not real and short:
+            # As for pages (make_versions): when all captures in the official
+            # dates are short (a page in a small frame), the short ones are real.
+            real = short
         if not real:
             skip("query page with no real capture in the official dates")
             continue

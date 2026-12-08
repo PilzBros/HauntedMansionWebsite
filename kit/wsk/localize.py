@@ -7,7 +7,9 @@ change. It runs after versions and before sitemap. For each page:
      relative) goes to our file for that address, when we have it. With
      [site] case_insensitive, the path is made lowercase first.
   2. A link with a query string ("list.asp?page=2") goes to the file of that
-     query page, when place made one (manifest.json "queries").
+     query page, when place made one (manifest.json "queries"). The link
+     keeps its query string ("list.asp__page-2.html?page=2"), because scripts
+     on old pages read location.search.
   3. A link to a page of the original host that is not part of this site
      (outside [download] scope, and not a file that we have) goes to the
      Wayback Machine copy from the time of the page. Images and other files
@@ -27,9 +29,17 @@ change. It runs after versions and before sitemap. For each page:
      them as text/html.
   9. A page in a [site] host_prefix folder resolves its links on its own
      original host, so that "/img/a.gif" goes to "/<folder>/img/a.gif".
- 10. A link to a file on a host in [localize] wayback_hosts (for example the
-     downloads on download.microsoft.com) goes to the latest capture of that
-     file in cdx/external.cdx (the "id_" address, which gives the file).
+     This is also so when we do not have the file, so that the gap lists
+     have the address on our site.
+ 10. With [localize] popups = "same-window", a page that opens pop-up
+     windows (window.open) gets a small script first in its <head>. The
+     script opens the address in the full window, or in the frame of that
+     name when the page has such a frame. Pop-up blockers stop many old
+     pop-ups, and visitors expect the site to stay in one window.
+ 11. A link to a file on a host in [localize] wayback_hosts (for example the
+     downloads on download.microsoft.com) goes to a capture of that file in
+     cdx/external.cdx (the "id_" address, which gives the file): the latest
+     capture at or before the time of the page, else the first one after it.
      When the file has no capture, the link does not change.
 
 Usage:
@@ -62,8 +72,15 @@ REFRESH_URL_RE = re.compile(r"""(?P<lead>\burl\s*=\s*)(?P<url>[^"'\s>;]+)""", re
 BASE_RE = re.compile(r"""<base\s+href\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 HIST_RE = re.compile(r"^history/.+/(\d{14})\.html$")
 LINK_TAGS = {"a", "area", "form", "frame", "iframe"}
-INERT = ("#", "mailto:", "javascript:", "data:", "about:", "tel:", "news:", "ftp:")
+INERT = ("#", "mailto:", "javascript:", "data:", "about:", "tel:", "news:", "ftp:", "fscommand:")
 QR_BLOCK = block_re("query-redirect")
+POPUP_BLOCK = block_re("popup-window")
+POPUP_RE = re.compile(r"\bwindow\.open\s*\(|\bopen\s*\(\s*[\"']", re.IGNORECASE)
+POPUP_JS = ("<!-- popup-window:start --><script>(function(){var t=window.top;"
+            "window.open=function(u,n){try{if(n&&t.frames[n]&&t.frames[n]!==window){"
+            "t.frames[n].location.href=new URL(u,document.baseURI).href;return t.frames[n];}}catch(e){}"
+            "if(u){t.location.href=new URL(u,document.baseURI).href;}return t;};})();</script>"
+            "<!-- popup-window:end -->\n")
 HEADER_START = "# localize:start"
 HEADER_END = "# localize:end"
 
@@ -106,12 +123,15 @@ class Localizer:
             if len(f) < 5 or f[4] != "200":
                 continue
             k = self.ext_key(f[2])
-            if k[0] in self.wb_hosts and (k not in self.wb_files or self.wb_files[k][0] < f[1]):
-                self.wb_files[k] = (f[1], f[2])
+            if k[0] in self.wb_hosts:
+                self.wb_files.setdefault(k, []).append((f[1], f[2]))
+        for caps in self.wb_files.values():
+            caps.sort()
         own = site["site"]["host"].lower()
         self.live = [e for e in crosslinks.live_entries(site, crosslinks.load_map()) if e["to"] != own]
-        self.stats = {"local": 0, "query": 0, "wayback": 0, "history file": 0, "script path": 0,
-                      "wayback file": 0, "lowercase": 0}
+        self.popups = site.cfg.get("localize", {}).get("popups", "keep")
+        self.stats = {"pop-up pages": 0, "local": 0, "query": 0, "wayback": 0, "history file": 0, "script path": 0,
+                      "wayback file": 0, "wayback ftp": 0, "missing, same form": 0}
 
     # ---- helpers ---------------------------------------------------------
     def exists(self, path):
@@ -130,6 +150,8 @@ class Localizer:
     def target(self, ref, base_url, rel, is_link):
         """The new link for ref, or None to keep it."""
         raw = ref.strip()
+        if is_link and raw.lower().startswith("ftp://"):
+            return self.ftp_target(raw, rel)
         if not raw or raw.lower().startswith(INERT):
             return None
         frag = ""
@@ -139,9 +161,14 @@ class Localizer:
         absu = urllib.parse.urljoin(base_url, html.unescape(raw))
         p = urllib.parse.urlsplit(absu)
         if p.scheme in ("http", "https") and sitepaths.norm_host(p.hostname) in self.wb_hosts:
-            hit = self.wb_files.get(self.ext_key(absu))
-            if not hit:
+            caps = self.wb_files.get(self.ext_key(absu))
+            if not caps:
                 return None
+            # The capture from the time of the page: the latest one at or
+            # before the page time, else the first one after it.
+            ts = self.page_ts_of(rel)
+            before = [c for c in caps if c[0] <= ts]
+            hit = before[-1] if before else caps[0]
             self.stats["wayback file"] += 1
             return "https://web.archive.org/web/%sid_/%s" % hit
         if p.scheme not in ("http", "https") or not self.sp.own_host(p.hostname or ""):
@@ -149,8 +176,12 @@ class Localizer:
         path = self.sp.norm_path(p.hostname or "", p.path or "/")
         query = self.sp.norm_query(p.query)
         new = None
+        keep_query = ""
         if query and path in self.queries and query in self.queries[path]:
             new = self.queries[path][query]["file"]
+            # Keep the query string: scripts on old pages read location.search
+            # ("?1" picks the text). The file of the query page does not need it.
+            keep_query = "?" + p.query
             self.stats["query"] += 1
         elif rel in self.hist and path in self.hist[rel]:
             new = self.hist[rel][path]
@@ -169,15 +200,26 @@ class Localizer:
             ts = self.page_ts_of(rel)
             self.stats["wayback"] += 1
             return "https://web.archive.org/web/%s/%s%s" % (ts, orig, frag)
-        elif self.sp.ci and path != self._as_given(base_url, raw):
+        elif (self.sp.ci or self.sp.host_prefix or self.sp.alias) and path != self._as_given(base_url, raw):
             # We do not have the file, but the link must have the same form
-            # as the other links, so that the gap lists have one address.
-            self.stats["lowercase"] += 1
+            # as the other links (lowercase, in the folder of its host, on the
+            # main folder of a copy), so that the gap lists have one address.
+            self.stats["missing, same form"] += 1
             q = "?" + p.query if p.query else ""
             return urllib.parse.quote(path, safe="/%~._-") + q + frag
         else:
             return None
-        return urllib.parse.quote(new, safe="/%~._-") + frag
+        return urllib.parse.quote(new, safe="/%~._-") + keep_query + frag
+
+    FTP_TWICE_RE = re.compile(r"^(ftp://)+", re.IGNORECASE)
+
+    def ftp_target(self, raw, rel):
+        """A link to an FTP file goes to its Wayback address, at the time of
+        the page. The FTP servers of the old sites are gone, and browsers do
+        not open ftp:// links now. Old pages sometimes have "ftp://ftp://"."""
+        url = self.FTP_TWICE_RE.sub("ftp://", raw)
+        self.stats["wayback ftp"] += 1
+        return "https://web.archive.org/web/%s/%s" % (self.page_ts_of(rel), url)
 
     @staticmethod
     def ext_key(url):
@@ -211,6 +253,8 @@ class Localizer:
         base_url = origin + orig_path
 
         def swap(mm, is_link):
+            if (mm.groupdict().get("tag") or "").lower() == "base":
+                return mm.group(0)      # the base of the page: it is already our path
             val = mm.group("dq") if mm.group("dq") is not None else (
                 mm.group("sq") if mm.group("sq") is not None else mm.group("uq"))
             new = self.target(val, base_url, rel, is_link)
@@ -223,6 +267,15 @@ class Localizer:
         new = META_TAG_RE.sub(lambda mm: self._fix_refresh(mm, base_url, rel), new)
         if self.sp.ci:
             new = STR_RE.sub(lambda mm: self._fix_string(mm, base_url), new)
+        if self.popups == "same-window":
+            new = POPUP_BLOCK.sub("", new)
+            if POPUP_RE.search(new):
+                hm = HEAD_RE.search(new)
+                if hm:
+                    new = new[:hm.end()] + "\n" + POPUP_JS + new[hm.end():]
+                else:
+                    new = POPUP_JS + new
+                self.stats["pop-up pages"] += 1
         qblock = self.query_block(rel)
         if qblock:
             new = QR_BLOCK.sub("", new)
@@ -275,7 +328,7 @@ class Localizer:
         low = ".toLowerCase()" if self.sp.ci else ""
         return ("<!-- query-redirect:start --><script>(function(){var m=%s;"
                 "var q=location.search.replace(/^\\?/,'')%s;"
-                "if(m[q])location['replace'](m[q]+location.hash);})();</script>"
+                "if(m[q])location['replace'](m[q]+location.search+location.hash);})();</script>"
                 "<!-- query-redirect:end -->\n" % (json.dumps(m, sort_keys=True), low))
 
     def query_index_pages(self, check):

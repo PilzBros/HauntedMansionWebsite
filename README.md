@@ -30,7 +30,7 @@ sites/
 
 - Each page shows its latest real capture from the official dates (2003-08-01 to 2004-04-13).
 - This is a partial site. The Internet Archive kept only some of the files of the site. `MISSING.md` tells which files are missing.
-- The home page is the original Flash page. The Ruffle player plays the original `.swf` files in the browser. The Internet Archive does not have the Flash menu of the home page. Thus, the contents page (`/contents/`) has a link to each recovered page. We wrote the contents page. It is not part of the original site. The archive notice links to it.
+- The home page is the original Flash page. The Ruffle player plays the original `.swf` files in the browser. The Internet Archive does not have the Flash menu of the home page. Thus, the home page shows a menu that we made (MENU (NOT ORIGINAL)), and the contents page (`/contents/`) has a link to each recovered page. We wrote the menu and the contents page. They are not part of the original site. The archive notice links to the contents page.
 - Each text page has a PAGE HISTORY bar below the archive notice. The bar gives each distinct older capture of the page.
 - On 14 April 2004, the domain started to show the game catalog of a different publisher. From 2006, it showed spam pages. These captures are not pages or versions of this site.
 

@@ -34,7 +34,7 @@ import re
 import sys
 
 from wsk import config, normalize_charset
-from wsk.html_util import (BODY_RE, HEAD_RE, SHIM_RE, block_re, iso_date,
+from wsk.html_util import (BODY_RE, HEAD_RE, body_start, SHIM_RE, block_re, iso_date,
                            nice_date, read, redirect_page, write)
 
 START = "<!-- version-picker:start -->"
@@ -49,10 +49,10 @@ CSS = """<style>
 .vp{width:%(width)s;border:1px solid %(border)s;border-top:0;margin:-6px 0 8px 0;font-family:%(font)s;font-size:%(font_size)s;border-collapse:collapse}
 .vp td{padding:0;vertical-align:middle;font-family:%(font)s;font-size:%(font_size)s}
 .vp .vp-lab{background:%(header_bg)s;color:%(header_fg)s;font-weight:bold;letter-spacing:1px;padding:5px 8px;white-space:nowrap;width:1%%}
-.vp.vp-old .vp-lab{background:%(accent)s}
+.vp.vp-old .vp-lab{background:%(accent)s;color:%(old_fg)s}
 .vp .vp-msg{background:%(body_bg)s;padding:4px 8px;color:%(body_fg)s;line-height:1.35}
 .vp.vp-old .vp-msg{background:%(old_bg)s}
-.vp .vp-msg b{color:%(header_bg)s}.vp.vp-old .vp-msg b{color:%(accent)s}
+.vp .vp-msg b{color:%(strong)s}.vp.vp-old .vp-msg b{color:%(accent)s}
 .vp a{color:%(link)s}
 .vp .vp-ctl{background:%(body_bg)s;padding:3px 6px;white-space:nowrap;width:1%%;text-align:right}
 .vp.vp-old .vp-ctl{background:%(old_bg)s}
@@ -71,11 +71,11 @@ CSS = """<style>
 .vp-panel a.vp-it{display:block;padding:2px 8px 2px 20px;color:%(link)s;text-decoration:none}
 .vp-panel a.vp-it:hover{background:%(hover_bg)s;text-decoration:underline}
 .vp-panel a.vp-it.vp-cur{background:%(header_bg)s;color:%(header_fg)s;font-weight:bold}
-.vp-panel .vp-tag{color:#777;font-style:italic}
+.vp-panel .vp-tag{color:%(muted_tag)s;font-style:italic}
 .vp-panel a.vp-cur .vp-tag{color:%(cur_tag)s}
 .vp-panel .vp-new{color:%(accent)s;font-weight:bold;font-style:normal}
 .vp-panel a.vp-cur .vp-new{color:%(highlight)s}
-.vp-panel .vp-pf{border-top:1px solid %(rule)s;padding:4px 8px;color:#555;line-height:1.3}
+.vp-panel .vp-pf{border-top:1px solid %(rule)s;padding:4px 8px;color:%(muted_note)s;line-height:1.3}
 </style>"""
 
 JS = """<script>
@@ -85,6 +85,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=docum
 
 THEME_DEFAULTS = {
     "button_border": None,   # default: header_bg
+    "strong": None,          # bold text in the bar and titles; default: header_bg. Use a light colour on a dark page.
+    "old_fg": None,          # text of the OLDER VERSION label; default: header_fg. Use a dark colour on a light accent.
+    "muted": None,           # small grey notes in the menu; default: #777 and #555. Use a light colour on a dark page.
     "off_border": "#B3B39C",
     "hover_bg": "#E6EFCF",
     "rule": "#9FB89F",
@@ -97,6 +100,10 @@ def theme(site):
     t = dict(THEME_DEFAULTS)
     t.update(site["theme"])
     t["button_border"] = t["button_border"] or t["header_bg"]
+    t["strong"] = t["strong"] or t["header_bg"]
+    t["old_fg"] = t["old_fg"] or t.get("header_fg", "#FFFFFF")
+    t["muted_tag"] = t["muted"] or "#777"
+    t["muted_note"] = t["muted"] or "#555"
     h = t["header_bg"].lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
@@ -223,10 +230,9 @@ def inject(text, block):
     if pos >= 0:
         at = pos + len(BANNER_END)
     else:
-        m = BODY_RE.search(text)
-        if not m:
+        at = body_start(text)
+        if at is None:
             return None
-        at = m.end()
     return text[:at] + "\n" + block + text[at:].lstrip("\n")
 
 
@@ -267,19 +273,43 @@ def add_base(text, href):
     return tag + text
 
 
-def materialize(site, v, strip):
-    """Write one version from captures/ to public/<rel>. Return False when the
-    capture file is not there."""
+FRAG_HREF_RE = re.compile(r"""(\bhref\s*=\s*["']?)(#[^"'\s>]*)""", re.IGNORECASE)
+
+
+def capture_text(site, v, strip, dest_rel):
+    """The text of a capture for the file public/<dest_rel>, or None when the
+    capture file is not there.
+
+    When the file is not in the folder of the original address (an old
+    version in /history/), the text gets <base href>, so that relative links
+    still work. A link to an anchor of the page itself ("#" or "#top") then
+    gets the address of the file, because with <base> the browser sends "#"
+    to the base folder (old menus use <a href="#" onClick=...>)."""
     src = os.path.join(site.path("captures"), v["capture"])
     if not os.path.isfile(src):
-        return False
+        return None
     with open(src, "rb") as fh:
         data = fh.read()
     for pat in strip:
         data = pat.sub(b"", data)
-    text, _ = normalize_charset.decode(data)
-    text = add_base(text, base_dir(v["url"]))
-    dest = os.path.join(site.public, v["rel"])
+    text, _ = normalize_charset.decode(data, normalize_charset.fallback_for(site, dest_rel))
+    base = base_dir(v["url"])
+    own = "/" + dest_rel.rsplit("/", 1)[0] + "/" if "/" in dest_rel else "/"
+    if base != own:
+        text = add_base(text, base)
+        me = "/" + dest_rel
+        text = FRAG_HREF_RE.sub(lambda m: m.group(1) + me + m.group(2), text)
+    return text
+
+
+def materialize(site, v, strip, dest_rel=None):
+    """Write one version from captures/ to public/<rel> (or public/<dest_rel>).
+    Return False when the capture file is not there."""
+    dest_rel = dest_rel or v["rel"]
+    text = capture_text(site, v, strip, dest_rel)
+    if text is None:
+        return False
+    dest = os.path.join(site.public, dest_rel)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     write(dest, text)
     normalize_charset.process(dest, False)
@@ -318,7 +348,7 @@ def history_index(site, pages, limit):
 <style>
 body { font-family: %(font)s; font-size: 13px; max-width: 820px; margin: 24px auto;
        padding: 0 16px; color: #222; background: #fff; }
-h1 { font-size: 20px; color: %(header_bg)s; } h2 { font-size: 15px; margin: 22px 0 4px; }
+h1 { font-size: 20px; color: %(strong)s; } h2 { font-size: 15px; margin: 22px 0 4px; }
 .meta { color: #666; font-size: 12px; } li { margin: 2px 0; }
 a { color: %(link)s; }
 </style>
@@ -381,18 +411,27 @@ def run(site, check=False):
             if rel not in targets and not os.path.isfile(os.path.join(site.public, rel)):
                 put(rel, redirect_page(page["page"]))
                 n_alias += 1
-        if len(versions) > 1:
-            main_text = inject(latest_text, picker(site, page, versions, latest))
-        else:
-            main_text = BLOCK_RE.sub("", latest_text)
-        if main_text is None and NO_BODY_OK_RE.search(latest_text[:20000]):
-            main_text = latest_text      # a frame set or a redirect page: no bar
-        if main_text is None:
-            errors.append("%s: latest capture has no <body>" % page["page"])
-            continue
+        failed = False
         for rel in targets:
+            text = latest_text
+            if "capture" in latest and not check and materialize(site, latest, strip, rel):
+                # The latest capture at the address of the page: no <base>
+                # when the page is in the folder of its original address.
+                text = read(os.path.join(site.public, rel))
+            if len(versions) > 1:
+                main_text = inject(text, picker(site, page, versions, latest))
+            else:
+                main_text = BLOCK_RE.sub("", text)
+            if main_text is None and NO_BODY_OK_RE.search(text[:20000]):
+                main_text = text         # a frame set or a redirect page: no bar
+            if main_text is None:
+                errors.append("%s: latest capture has no <body>" % page["page"])
+                failed = True
+                break
             put(rel, main_text)
             n_main += 1
+        if failed:
+            continue
         if not check and os.path.isfile(latest_path) and latest["rel"] not in targets:
             os.remove(latest_path)   # the page itself is now this version
         for v in versions[:-1]:

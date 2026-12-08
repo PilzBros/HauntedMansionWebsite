@@ -93,8 +93,25 @@ fill = ""                             # default: [theme] body_bg
 border = ""                           # default: [theme] accent
 text = ""                             # default: [theme] body_fg
 
+# The menu bar of the home page (nav_top_index.swf) was not archived. In its
+# place, the home page gets a menu that we made, with the same links as the
+# menu bar of the other pages (nav_top.swf).
+[placeholders.menus]
+"nav_top_index.swf" = [
+  ["HOME", "/index.html"],
+  ["ABOUT THE GAME", "/about.html"],
+  ["GALLERY", "/gallery.html"],
+  ["HAUNTED MIND READER", "/interactive.html"],
+  ["FREQUENTLY ASKED QUESTIONS", "/faq.html"],
+]
+
 [flash]
 ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+# The menu bar of each page (nav_top.swf, nav_hm.swf) is a Flash movie with sound.
+# With autoplay "auto", a browser that blocks sound shows only a play button
+# there. "on" starts the movies with no click, with no sound until a click.
+autoplay = "on"
+unmute_overlay = "hidden"
 
 [localize]
 wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
