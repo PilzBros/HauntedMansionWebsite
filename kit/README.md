@@ -166,16 +166,16 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
 | 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site and links to FTP files (`ftp://`) to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
 | 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. `[contents] intro` replaces the text below the heading. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
-| 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. |
-| 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. |
+| 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. Each address is the one that Cloudflare Pages serves with a 200: `/a/b` for `a/b.html`, `/a/` for `a/index.html`. |
+| 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. The addresses have no `.html`, as in the sitemap. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
 | 7b | `placeholders` | Shows a box with the alt text for each image that was not archived. Only when `[placeholders] enabled = true`. |
 | 8 | `banner` | Adds the archive notice to each page. |
 | 8b | `frames` | Adds a thin archive notice row to each frame set. A page in a frame of our frame set hides its notice and its PAGE HISTORY bar. See [Frame sets](#frame-sets). |
 | 8c | `compat` | Adds the style sheets of `[[compat]]` to the pages that they select. |
 | 9 | `flash` | Adds the Ruffle Flash player to the pages that have Flash, and to the pages with a Flash detection script (for example `MM_FlashDispatch`). |
-| 10 | `linkcheck` | Fails when an internal link or an anchor is broken. |
-| 11 | `seo_check` | Fails when an indexable page has no title, description or canonical address, or when the sitemap is not correct. |
+| 10 | `linkcheck` | Fails when an internal link or an anchor is broken. A link to `#top` is always correct, because the browser then goes to the top of the page. |
+| 11 | `seo_check` | Fails when an indexable page has no title, description or canonical address, when the sitemap is not correct, or when a sitemap, canonical or `og:url` address ends in `.html` (Pages answers those with a 308 redirect). |
 | 12 | `count_check` | Fails when the output has more than 19,000 files or a file larger than 25 MiB. |
 | 13 | `issueref_check` | Fails when a file in the site or the kit has a task tracker issue name. |
 
@@ -212,7 +212,7 @@ The free plan allows 20,000 files for each site and 25 MiB for each file. Put fi
 
 - Each page shows its latest *real* capture from the official dates of the site.
 - Maintenance, redirect, login, error, parked and spam captures are not real. `[versions]` in `site.toml` tells the kit how to find them.
-- A frame set and an archived redirect page (`<meta http-equiv="refresh">`) are real pages, also with little text. When all captures of a page are short (a menu in a frame), the short captures are real.
+- A frame set, an archived redirect page (`<meta http-equiv="refresh">`) and a page with a Flash movie are real pages, also with little text. When all captures of a page are short (a menu in a frame), the short captures are real.
 - Some old pages have no `<body>` tag, because a script writes it (for example `writeBody();`). On these pages, the archive notice and the PAGE HISTORY bar go directly after `</head>`. This is where the browser starts the body.
 - A text/html capture at the address of a file (for example `.gif`, `.jpg`, `.swf` or `.js`) is not a page. It is an error page or a redirect page of the server.
 - Set `[versions] redirects_are_pages = false` when a redirect must not be a version. Then a page that only sends the browser on at once (refresh of 0 seconds, almost no text) is not real.
@@ -224,6 +224,21 @@ The free plan allows 20,000 files for each site and 25 MiB for each file. Put fi
 - A page with a query string has no history. But when all the parameters of the query are in `[versions] query_pages`, the address is a page with history. For example, with `query_pages = ["languageCode"]`, each language of `about.php?languageCode=2` has its own PAGE HISTORY bar. The page file is the query file of the `place` tool.
 - Old versions are at `/history/<page>/<timestamp>.html`. They are `noindex` and have a canonical link to the latest page. They are not in the sitemap.
 - When a page has more than 50 versions, the bar shows each version where the text changed. It also shows one "same text" version for each month, at most. The first and the latest versions are always shown.
+
+### Sites that show only the latest version
+
+A large site can have too many versions for the 20,000-file limit of Cloudflare Pages. Then set `[versions] history = false`:
+
+- Each page shows only its latest real capture. There is no PAGE HISTORY bar and no `/history/` folder.
+- `make_versions` still writes all versions to `versions.json`, but it copies only the latest capture of each page into `captures/`. Add `--prune` to remove the other copies from `captures/`.
+- To keep the older versions in the repo, pack them. The tool reads them from the raw store:
+
+  ```bash
+  bash kit/wsk.sh archive_versions <site>
+  ```
+
+  The output is `sites/<site>/archive/<site>-older-versions.7z.001`, `.002` and so on. Each part is smaller than 95 MB, because GitHub refuses files larger than 100 MB. The archive has the older captures, unchanged, at `captures/<timestamp>/<host>/<path>`, with `versions.json`, `SHA256SUMS` and `README.txt`. The tool tests the archive and checks each file against `SHA256SUMS`. The build does not deploy the `archive/` folder.
+- To get all versions back into `captures/`, unpack the first part into the site folder: `7z x sites/<site>/archive/<site>-older-versions.7z.001 -osites/<site>`.
 
 ### Frame sets
 
@@ -256,7 +271,8 @@ The `place` tool writes these files into `static/`. Do not edit them; run the to
 
 - **Files:** each image, style sheet, script, Flash file, sound and download goes to its original path. A data file that the server sent as `text/html` but that has no HTML (for example the text that a Flash movie reads from `news.php`) is a file too. The build steps do not change it. The tool uses the latest capture from the official dates. When there is none, it uses the latest capture. When the archive has a file only with a query string (for example `nav.swf?clue=2`), the file goes to its path without the query.
 - **Query pages:** a page with a query string, for example `list.asp?page=2`, goes to `list.asp__page-2.html` in the same folder. The build changes the links to this file. A visitor who comes with the old address gets the file by a small script.
-- **Files of old versions:** when an old version used an image that was different at that time, the old image goes to `/history/_files/<timestamp>/<path>`. Only that old version uses it.
+- **Files of old versions:** when an old version used an image that was different at that time, the old image goes to `/history/_files/<timestamp>/<path>`. Only that old version uses it. Set `[versions] files_at_page_time = true` to do the same for the latest version of a page, when a file changed after the last capture of the page.
+- **Large files:** a file that is larger than `[checks] max_file_bytes` (25 MiB) goes to `media/`, not to `static/`. Cloudflare Pages does not deploy it. The build changes each link to the file into a link to its Wayback capture.
 - **`manifest.json`:** the original address, the capture time and the SHA-256 of each file that the tool wrote.
 
 Settings for old servers, in `[site]` and `[versions]`:
@@ -429,7 +445,7 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[theme]` | Colours, font and width of the banner and the PAGE HISTORY bar. |
 | `[banner]` | Label and era of the archive notice. |
 | `[seo]` | Site name, title suffix, share image, descriptions, game data, languages. |
-| `[versions]` | Version limit, session-code patterns, markers of captures that are not real. |
+| `[versions]` | Version limit, history on or off, session-code patterns, markers of captures that are not real. |
 | `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. `[placeholders.menus]`: menus of links for lost Flash menus. |
 | `[flash]` | Address of the Ruffle script, and the Ruffle `autoplay` and `unmute_overlay` settings. Set `autoplay = "on"` and `unmute_overlay = "hidden"` when the menus of a site are Flash movies with sound. Without these settings, such a menu shows only a play button. |
 | `[localize]` | `wayback_hosts` for files on other hosts; `popups = "same-window"` to open pop-up windows in the full window. |

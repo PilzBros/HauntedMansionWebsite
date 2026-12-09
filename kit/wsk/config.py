@@ -81,6 +81,7 @@ DEFAULTS = {
     },
     "versions": {
         "max_versions": 50,
+        "history": True,
         "volatile": [],
         "not_real_titles": [],
         "not_real_text": [],
@@ -89,6 +90,7 @@ DEFAULTS = {
         "history_index": True,
         "index_to_dir": "if-page",
         "query_pages": [],
+        "show": {},
     },
     "placeholders": {"enabled": False, "flash": False, "fill": "", "border": "", "text": "",
                      "spacers": [], "menus": {}},
